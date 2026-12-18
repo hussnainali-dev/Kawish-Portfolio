@@ -1,0 +1,106 @@
+<section class="detail-page" *ngIf="project">
+  <div class="container">
+    <div class="detail-topbar">
+      <button type="button" class="btn btn-secondary btn-sm" (click)="backToProjects()">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        <span>Back to Portfolio</span>
+      </button>
+
+      <div class="topbar-right">
+        <button type="button" class="btn btn-accent btn-sm" (click)="discussProject()">
+          <i class="fas fa-comments" aria-hidden="true"></i>
+          <span>Let's Talk About Similar Work</span>
+        </button>
+        <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <span>Visit {{ project.liveLabel || 'Live Platform' }}</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="arch-card detail-hero">
+      <div class="detail-hero-grid">
+        <div>
+          <div class="detail-meta-row">
+            <span class="detail-badge">{{ project.domain }}</span>
+            <span class="detail-org">{{ project.organization }} &bull; {{ project.role }}</span>
+          </div>
+          <h1>{{ project.title }}</h1>
+          <p class="detail-lead">{{ project.overview }}</p>
+
+          <div class="detail-flow">
+            <div class="flow-node">
+              <small>Layer 01</small>
+              <strong>{{ project.diagramNodes[0] }}</strong>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node highlight">
+              <small>Core Engine</small>
+              <strong>{{ project.diagramNodes[1] }}</strong>
+            </div>
+            <div class="flow-arrow">&rarr;</div>
+            <div class="flow-node">
+              <small>Delivery</small>
+              <strong>{{ project.diagramNodes[2] }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-mockup-wrap" *ngIf="project.mockupImage">
+          <img [src]="project.mockupImage" [alt]="project.title + ' UI Mockup'" class="detail-mockup-img" />
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <article class="arch-card detail-card">
+        <h2>Engineering &amp; Architecture Highlights</h2>
+        <ul class="detail-list">
+          <li *ngFor="let item of project.architectureHighlights">{{ item }}</li>
+        </ul>
+      </article>
+
+      <aside class="detail-side">
+        <div class="arch-card detail-card">
+          <h3>Technology Stack</h3>
+          <div class="stack-chips">
+            <span *ngFor="let tech of project.techStack">{{ tech }}</span>
+          </div>
+        </div>
+
+        <div class="arch-card detail-card">
+          <h3>Project Snapshot</h3>
+          <dl class="snapshot-list">
+            <div>
+              <dt>Organization</dt>
+              <dd>{{ project.organization }}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>{{ project.role }}</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>{{ project.domain }}</dd>
+            </div>
+            <div *ngIf="project.liveUrl">
+              <dt>Live URL</dt>
+              <dd><a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">{{ project.liveLabel }} &#8599;</a></dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    <div class="detail-pager">
+      <button type="button" class="arch-card pager-card" *ngIf="prevProject" (click)="goToProject(prevProject.slug)">
+        <small>&larr; Previous Project</small>
+        <strong>{{ prevProject.title }}</strong>
+      </button>
+      <button type="button" class="arch-card pager-card right" *ngIf="nextProject" (click)="goToProject(nextProject.slug)">
+        <small>Next Project &rarr;</small>
+        <strong>{{ nextProject.title }}</strong>
+      </button>
+    </div>
+  </div>
+</section>

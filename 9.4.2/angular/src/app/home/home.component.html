@@ -1,296 +1,617 @@
-﻿<div [@routerTransition]>
-  <section class="content-header">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12">
-          <h1>{{ "HomePage" | localize }}</h1>
+﻿<!-- 1. HERO SECTION: Stage composition, social rail, large pop-out portrait -->
+<section id="home" class="hero-section">
+  <!-- Vertical Social Rail on Left Edge -->
+  <aside class="social-rail" aria-label="Quick Social Links">
+    <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a [href]="profile.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a [href]="'mailto:' + profile.email">Email</a>
+    <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf">Resume</a>
+  </aside>
+
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <div class="hello-badge" [appReveal]="0">
+        <span class="pulse-dot"></span>
+        <span>Hey There! &bull; {{ profile.availability }}</span>
+      </div>
+
+      <h1 class="hero-name" [appReveal]="60">
+        I'm <span class="accent-ink">{{ profile.name }}</span>
+      </h1>
+
+      <div class="typewriter-line" [appReveal]="120" aria-live="polite">
+        <span class="typed-text">{{ typedRole }}</span>
+        <span class="typed-caret" aria-hidden="true"></span>
+      </div>
+
+      <p class="hero-tagline" [appReveal]="180">
+        Engineering scalable enterprise SaaS, ERP, GovTech &amp; cloud platforms across ASP.NET Core, Angular, Flutter, Azure, and AWS.
+      </p>
+
+      <div class="hero-actions" [appReveal]="240">
+        <button type="button" class="btn btn-accent btn-lg" (click)="scrollTo('projects')">
+          <span>Explore Projects</span>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-primary btn-lg" (click)="scrollTo('contact')">
+          <span>Let's Talk</span>
+          <i class="fas fa-comments" aria-hidden="true"></i>
+        </button>
+        <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-lg">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          <span>Download CV</span>
+        </a>
+      </div>
+
+      <div class="hero-highlights" [appReveal]="300">
+        <span><strong>6+</strong> Years Experience</span>
+        <span class="sep">&bull;</span>
+        <span><strong>20+</strong> Apps Delivered</span>
+        <span class="sep">&bull;</span>
+        <span><strong>C1</strong> English Proficiency</span>
+      </div>
+    </div>
+
+    <!-- Hero Stage: arch frame, pop-out portrait, floating cards, glass name plate -->
+    <div class="hero-right" [appReveal]="120">
+      <div class="stage">
+        <div class="stage-ring" aria-hidden="true"></div>
+        <div class="stage-dots" aria-hidden="true"></div>
+        <div class="stage-arch" aria-hidden="true"></div>
+
+        <img
+          [src]="profile.avatarPath"
+          alt="Muhammad Kawish — Senior Full Stack .NET Developer"
+          class="stage-portrait"
+        />
+
+        <div class="float-card fc-exp" aria-hidden="true">
+          <strong>6+</strong>
+          <span>Years of<br />Experience</span>
+        </div>
+
+        <div class="float-card fc-apps" aria-hidden="true">
+          <strong>20+</strong>
+          <span>Apps<br />Delivered</span>
+        </div>
+
+        <span class="float-chip fc-chip-a" aria-hidden="true"><i class="fas fa-code"></i> ASP.NET Core</span>
+        <span class="float-chip fc-chip-b" aria-hidden="true"><i class="fas fa-cloud"></i> Azure &amp; AWS</span>
+        <span class="float-chip fc-chip-c" aria-hidden="true"><i class="fas fa-mobile-screen"></i> Flutter</span>
+
+        <div class="stage-nameplate">
+          <div class="np-text">
+            <strong>{{ profile.name }}</strong>
+            <span>{{ profile.roleTitle }}</span>
+          </div>
+          <span class="np-status"><i class="pulse-dot"></i> Open to work</span>
         </div>
       </div>
     </div>
-  </section>
-  <section class="content px-2">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-12">
-          <div class="alert alert-info alert-dismissible">
-            <h6><i class="icon fa fa-info"></i> This is a sample Dashboard which doesn't show any server side data.
-              However, you can develop your own dashboard inspired by this one and its source code.</h6>
-          </div>
-        </div>
+  </div>
+</section>
+
+<!-- SCROLLING HIGHLIGHT RIBBON -->
+<section class="ad-ribbon" aria-label="Core Capabilities Banner">
+  <div class="ad-track">
+    <div class="ad-group" *ngFor="let repeat of [1, 2]">
+      <ng-container *ngFor="let item of adItems">
+        <span class="ad-spark" aria-hidden="true">&#10022;</span>
+        <span class="ad-label">{{ item }}</span>
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT SECTION -->
+<section id="about" class="page-section section-soft">
+  <div class="container">
+    <div class="section-header-split" [appReveal]="0">
+      <div class="header-left">
+        <div class="section-kicker">01 &bull; About Me</div>
+        <h2 class="section-title">Solving enterprise problems with <span>clean architecture.</span></h2>
       </div>
-      <div class="row">
-        <div class="col-lg-3 col-6">
-          <div class="small-box bg-success">
-            <div class="inner">
-              <h3>8.2k+</h3>
-              <p>Stargazers</p>
-            </div>
-            <div class="icon">
-              <i class="fas fa-star"></i>
-            </div>
-            <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/stargazers"
-              class="small-box-footer"
-              target="_blank">
-              More info
-              <i class="fas fa-arrow-circle-right"></i>
-            </a>
-          </div>
+      <div class="about-quick-meta">
+        <div>
+          <strong>6+</strong>
+          <span>Years Experience</span>
         </div>
-        <div class="col-lg-3 col-6">
-          <div class="small-box bg-info">
-            <div class="inner">
-              <h3>140+</h3>
-              <p>Contributors</p>
-            </div>
-            <div class="icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/graphs/contributors"
-              class="small-box-footer"
-              target="_blank">
-              More info
-              <i class="fas fa-arrow-circle-right"></i>
-            </a>
-          </div>
+        <div>
+          <strong>20+</strong>
+          <span>Apps Shipped</span>
         </div>
-        <div class="col-lg-3 col-6">
-          <div class="small-box bg-warning">
-            <div class="inner">
-              <h3>1.6k+</h3>
-              <p>Used / Dependents</p>
-            </div>
-            <div class="icon">
-              <i class="fas fa-tools"></i>
-            </div>
-            <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/network/dependents"
-              class="small-box-footer"
-              target="_blank">
-              More info
-              <i class="fas fa-arrow-circle-right"></i>
-            </a>
-          </div>
-        </div>
-        <div class="col-lg-3 col-6">
-          <div class="small-box bg-primary">
-            <div class="inner">
-              <h3>3.1k+</h3>
-              <p>Forks</p>
-            </div>
-            <div class="icon">
-              <i class="fas fa-code"></i>
-            </div>
-            <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/network/members"
-              class="small-box-footer"
-              target="_blank">
-              More info
-              <i class="fas fa-arrow-circle-right"></i>
-            </a>
-          </div>
-        </div>
+        <a [href]="'tel:' + profile.phone" class="quick-phone">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+          <span>{{ profile.phone }}</span>
+        </a>
       </div>
-      <div class="row">
-        <div class="col-12 col-sm-6 col-md-3">
-          <div class="info-box">
-            <span class="info-box-icon bg-primary elevation-1">
-              <i class="fas fa-plus-circle"></i>
-            </span>
-            <div class="info-box-content">
-              <span class="info-box-text">Commits</span>
-              <span class="info-box-number">
-                6,350+
-              </span>
-            </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="pillars-grid">
+        <article class="arch-card pillar-card" *ngFor="let pillar of pillars; let i = index" [appReveal]="i * 65" appTilt>
+          <div class="icon-box">
+            <i [class]="getIconClass(pillar.icon)" aria-hidden="true"></i>
           </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-3">
-          <div class="info-box mb-3">
-            <span class="info-box-icon bg-warning elevation-1">
-              <i class="fas fa-exclamation-triangle"></i>
-            </span>
-            <div class="info-box-content">
-              <span class="info-box-text">Issues</span>
-              <span class="info-box-number">
-                170+
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="clearfix hidden-md-up"></div>
-        <div class="col-12 col-sm-6 col-md-3">
-          <div class="info-box mb-3">
-            <span class="info-box-icon bg-info elevation-1">
-              <i class="fas fa-tag"></i>
-            </span>
-            <div class="info-box-content">
-              <span class="info-box-text">Releases</span>
-              <span class="info-box-number">
-                200+
-              </span>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 col-sm-6 col-md-3">
-          <div class="info-box mb-3">
-            <span class="info-box-icon bg-success elevation-1">
-              <i class="fas fa-eye"></i>
-            </span>
-            <div class="info-box-content">
-              <span class="info-box-text">Watching by</span>
-              <span class="info-box-number">
-                810+
-              </span>
-            </div>
-          </div>
-        </div>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.description }}</p>
+        </article>
       </div>
-      <div class="row">
-        <div class="col-md-12">
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">Open Issues</h3>
-            </div>
-            <div class="card-body table-responsive p-0">
-              <table class="table table-hover text-nowrap">
-                <thead class="bg-light">
-                  <tr>
-                    <th>Id</th>
-                    <th class="w-25">Title</th>
-                    <th class="w-25">Labels</th>
-                    <th>Date</th>
-                    <th>Opened by</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/issues/5452"
-                        target="_blank">
-                        5452
-                      </a>
-                    </td>
-                    <td>Angular UI migration to AdminLTE 3</td>
-                    <td>
-                      <span class="badge badge-secondary mx-1">
-                        module-zero-core-template
-                      </span>
-                      <span class="badge badge-primary mx-1">
-                        feature
-                      </span>
-                    </td>
-                    <td>11 days ago</td>
-                    <td>iyilm4z</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/issues/5391"
-                        target="_blank">
-                        5391
-                      </a>
-                    </td>
-                    <td>
-                      AbpCacheBase should lock the same object for sync and
-                      async
-                    </td>
-                    <td>
-                      <span class="badge badge-danger mx-1">
-                        bug
-                      </span>
-                      <span class="badge badge-success mx-1">
-                        pull request candidate
-                      </span>
-                    </td>
-                    <td>26 days ago</td>
-                    <td>acjh</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/issues/5390"
-                        target="_blank">
-                        5390
-                      </a>
-                    </td>
-                    <td>AbpCache sliding/absolute expire time</td>
-                    <td>
-                      <span class="badge badge-warning mx-1">
-                        breaking-change
-                      </span>
-                      <span class="badge badge-info mx-1">enhancement</span>
-                    </td>
-                    <td>27 days ago</td>
-                    <td>ryancyq</td>
-                  </tr>
-                </tbody>
-              </table>
+
+      <div class="arch-card profile-panel" [appReveal]="120">
+        <div class="tab-header" role="tablist" aria-label="Profile Tabs">
+          <button type="button" class="tab-btn" [class.active]="aboutTab === 'summary'" (click)="setAboutTab('summary')">
+            Summary
+          </button>
+          <button type="button" class="tab-btn" [class.active]="aboutTab === 'coverletter'" (click)="setAboutTab('coverletter')">
+            Cover Letter
+          </button>
+          <button type="button" class="tab-btn" [class.active]="aboutTab === 'education'" (click)="setAboutTab('education')">
+            Education
+          </button>
+        </div>
+
+        <div class="tab-body">
+          <div class="tab-pane" *ngIf="aboutTab === 'summary'">
+            <span class="pane-kicker">Professional Summary</span>
+            <h3>{{ profile.roleTitle }}</h3>
+            <p *ngFor="let para of profile.executiveSummary">{{ para }}</p>
+            <div class="expertise-tags">
+              <span *ngFor="let item of expertise">{{ item }}</span>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-12">
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">Closed Pull Requests</h3>
+
+          <div class="tab-pane" *ngIf="aboutTab === 'coverletter'">
+            <span class="pane-kicker">Executive Cover Note</span>
+            <h3>Tailored Application Statement</h3>
+            <p *ngFor="let line of profile.coverLetter; let last = last" [class.signature]="last">
+              {{ line }}
+            </p>
+          </div>
+
+          <div class="tab-pane" *ngIf="aboutTab === 'education'">
+            <span class="pane-kicker">Academic &amp; Language Credentials</span>
+            <div class="edu-item">
+              <div class="edu-badge">{{ education.badge }}</div>
+              <div>
+                <h4>{{ education.degree }}</h4>
+                <p>{{ education.institution }}</p>
+                <small>{{ education.focus }}</small>
+              </div>
             </div>
-            <div class="card-body table-responsive p-0">
-              <table class="table table-hover text-nowrap">
-                <thead class="bg-light">
-                  <tr>
-                    <th>Id</th>
-                    <th class="w-25">Title</th>
-                    <th class="w-25">Milestone</th>
-                    <th>Date</th>
-                    <th>Made by</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>
-                      <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/pull/5430"
-                        target="_blank">
-                        5430
-                      </a>
-                    </td>
-                    <td>
-                      Added Dynamic-Parameter-System doc to documentation menu
-                    </td>
-                    <td>v5.6</td>
-                    <td>18 days ago</td>
-                    <td>maliming</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/pull/5362"
-                        target="_blank">
-                        5362
-                      </a>
-                    </td>
-                    <td>
-                      Dynamic Parameter Module
-                    </td>
-                    <td>v5.4</td>
-                    <td>25 days ago</td>
-                    <td>demirmusa</td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <a href="https://github.com/aspnetboilerplate/aspnetboilerplate/pull/4924"
-                        target="_blank">
-                        4924
-                      </a>
-                    </td>
-                    <td>
-                      ASP.NET Core 3.0 Upgrade
-                    </td>
-                    <td>v5.0</td>
-                    <td>Oct 15</td>
-                    <td>ismcagdas</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="lang-grid">
+              <div class="lang-card" *ngFor="let lang of education.languages">
+                <strong>{{ lang.name }}</strong>
+                <span>{{ lang.level }}</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
+<!-- 3. TECH STACK SECTION (Scroll-Triggered 1% -> Target% Counters Beside Every Icon) -->
+<section id="skills" class="page-section">
+  <div class="container">
+    <div class="section-header-split" [appReveal]="0">
+      <div class="header-left">
+        <div class="section-kicker">02 &bull; Tech Stack</div>
+        <h2 class="section-title">Technologies I <span>work with daily.</span></h2>
+      </div>
+      <p class="header-right">
+        Core competencies across ASP.NET Core backend engineering, Angular &amp; Flutter UIs, SQL Server optimization, and Azure/AWS clouds.
+      </p>
+    </div>
+
+    <div class="tech-controls" [appReveal]="50">
+      <div class="tech-filter-pills" role="group" aria-label="Filter technologies">
+        <button
+          type="button"
+          class="tech-filter-btn"
+          *ngFor="let f of techFilters"
+          [class.active]="activeTechCategory === f.key"
+          (click)="setTechCategory(f.key)"
+        >
+          {{ f.label }}
+        </button>
+      </div>
+      <span class="tech-hint">Scroll animates 1%&ndash;96% capability &bull; Click any card for usage details</span>
+    </div>
+
+    <div class="tech-grid" #skillsGridEl [appReveal]="90">
+      <button
+        type="button"
+        class="arch-card tech-tile"
+        *ngFor="let tile of techTiles"
+        [class.selected]="selectedTech.id === tile.id"
+        (click)="selectTech(tile)"
+      >
+        <div class="tile-top-row">
+          <app-tech-icon [iconKey]="tile.iconKey"></app-tech-icon>
+          <span class="tile-pct">{{ techDisplayLevels[tile.id] || 1 }}%</span>
+        </div>
+        <span class="tech-name">{{ tile.name }}</span>
+        <div class="tile-mini-track">
+          <div class="tile-mini-fill" [style.width.%]="techDisplayLevels[tile.id] || 1"></div>
+        </div>
+      </button>
+    </div>
+
+    <div class="tech-inspector" *ngIf="selectedTech" [appReveal]="120">
+      <div class="inspector-left">
+        <div class="inspector-head">
+          <strong>{{ selectedTech.name }}</strong>
+          <span class="inspector-badge">{{ selectedTech.categoryLabel }}</span>
+          <span class="inspector-badge soft">{{ selectedTech.stackBadge }}</span>
+        </div>
+        <p>{{ selectedTech.usage }}</p>
+      </div>
+
+      <div class="inspector-right">
+        <div class="cap-top">
+          <span>Capability Level</span>
+          <strong>{{ techDisplayLevels[selectedTech.id] || selectedTech.level }}%</strong>
+        </div>
+        <div class="cap-track">
+          <div class="cap-fill" [style.width.%]="techDisplayLevels[selectedTech.id] || selectedTech.level"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EXPERIENCE SECTION: Clean, Scannable 3-Card Trajectory + Full CV Download -->
+<section id="experience" class="page-section section-soft">
+  <div class="container">
+    <div class="section-header-split" [appReveal]="0">
+      <div class="header-left">
+        <div class="section-kicker">03 &bull; Career Trajectory</div>
+        <h2 class="section-title">6+ years of <span>production impact.</span></h2>
+      </div>
+      <div class="header-right-actions">
+        <p>Concise summary of roles across enterprise SaaS, IoT, and government platforms.</p>
+        <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-sm">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          <span>Download Complete CV (PDF)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="exp-cards-grid">
+      <article class="arch-card exp-card" *ngFor="let exp of experiences; let i = index" [appReveal]="i * 80" appTilt>
+        <div class="exp-card-top">
+          <span class="role-period" [class.badge-live]="exp.current">{{ exp.period }}</span>
+          <span class="exp-mode">{{ exp.mode }}</span>
+        </div>
+
+        <h3>{{ exp.role }}</h3>
+        <div class="role-company">{{ exp.company }}</div>
+        <p class="role-summary">{{ exp.summary }}</p>
+
+        <div class="role-stack">
+          <span *ngFor="let tech of exp.stack.slice(0, 5)">{{ tech }}</span>
+        </div>
+
+        <div class="exp-card-footer">
+          <button type="button" class="exp-toggle-btn" (click)="toggleExpDetails(exp.id)">
+            <span>{{ expandedExpId === exp.id ? 'Hide Highlights' : 'View Key Highlights' }}</span>
+            <i class="fas" [ngClass]="expandedExpId === exp.id ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+          </button>
+        </div>
+
+        <ul class="role-highlights" *ngIf="expandedExpId === exp.id">
+          <li *ngFor="let bullet of exp.highlights">{{ bullet }}</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FEATURED PORTFOLIO PROJECTS -->
+<section id="projects" class="page-section">
+  <div class="container">
+    <div class="section-header-split" [appReveal]="0">
+      <div class="header-left">
+        <div class="section-kicker">04 &bull; Project</div>
+        <h2 class="section-title">My Featured <span>Portfolio.</span></h2>
+      </div>
+      <div class="project-filter-bar" role="group" aria-label="Filter projects by domain">
+        <button
+          type="button"
+          class="tech-filter-btn"
+          *ngFor="let f of projectFilters"
+          [class.active]="activeProjectCategory === f.key"
+          (click)="setProjectCategory(f.key)"
+        >
+          {{ f.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+      <article
+        class="arch-card portfolio-card"
+        *ngFor="let project of featuredProjects"
+        (click)="openProjectDetail(project)"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="openProjectDetail(project)"
+      >
+        <div class="portfolio-image-wrap">
+          <img
+            [src]="project.mockupImage"
+            [alt]="project.title + ' Preview'"
+            class="portfolio-image"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="portfolio-card-footer">
+          <div class="portfolio-meta">
+            <span class="portfolio-domain">{{ project.domain }}</span>
+            <h3>{{ project.title }}</h3>
+          </div>
+          <span class="portfolio-arrow-btn" aria-hidden="true">
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+      </article>
+    </div>
+
+    <div class="sub-section-title" *ngIf="additionalProjects.length">
+      <h3>More Shipped Production Systems</h3>
+      <p>Click any platform row to open its full case study and architecture screen.</p>
+    </div>
+
+    <div class="shipped-rows" *ngIf="additionalProjects.length">
+      <article
+        class="arch-card shipped-row"
+        *ngFor="let app of additionalProjects"
+        (click)="openProjectDetail(app)"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="openProjectDetail(app)"
+      >
+        <div class="row-left">
+          <span class="mini-badge">{{ app.domain }}</span>
+          <div class="row-title-block">
+            <h4>{{ app.title }}</h4>
+            <p>{{ app.shortSummary }}</p>
+          </div>
+        </div>
+        <div class="row-right">
+          <span class="row-org">{{ app.organization }}</span>
+          <div class="mini-tech">
+            <span *ngFor="let t of app.techStack.slice(0, 3)">{{ t }}</span>
+          </div>
+          <span class="portfolio-arrow-btn sm" aria-hidden="true">
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ENDORSEMENTS & VISITOR COMMENTS SECTION -->
+<section id="testimonials" class="page-section section-soft">
+  <div class="container">
+    <div class="section-header-split" [appReveal]="0">
+      <div class="header-left">
+        <div class="section-kicker">05 &bull; Feedback &amp; Endorsements</div>
+        <h2 class="section-title">Delivery highlights &amp; <span>comments.</span></h2>
+      </div>
+      <p class="header-right">
+        Key engineering outcomes across Pamex Soft, Sumato Solutions, and Techswivel — plus space to leave your own feedback.
+      </p>
+    </div>
+
+    <div class="endorsements-grid" [appReveal]="70">
+      <div class="arch-card carousel-box">
+        <div class="carousel-top">
+          <div class="endorser-avatar">{{ endorsements[activeEndorsementIndex].initials }}</div>
+          <div>
+            <strong>{{ endorsements[activeEndorsementIndex].author }}</strong>
+            <span>{{ endorsements[activeEndorsementIndex].role }}</span>
+            <small>{{ endorsements[activeEndorsementIndex].company }}</small>
+          </div>
+          <span class="endorse-tag">{{ endorsements[activeEndorsementIndex].highlight }}</span>
+        </div>
+
+        <blockquote class="endorse-quote">
+          &ldquo;{{ endorsements[activeEndorsementIndex].quote }}&rdquo;
+        </blockquote>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" role="tablist" aria-label="Select endorsement">
+            <button
+              type="button"
+              *ngFor="let item of endorsements; let i = index"
+              class="dot-btn"
+              [class.active]="activeEndorsementIndex === i"
+              (click)="selectEndorsement(i)"
+              [attr.aria-label]="'Show endorsement ' + (i + 1)"
+            ></button>
+          </div>
+
+          <div class="carousel-arrows">
+            <button type="button" class="circle-nav-btn" (click)="prevEndorsement()" aria-label="Previous endorsement">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" class="circle-nav-btn" (click)="nextEndorsement()" aria-label="Next endorsement">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <form class="arch-card comment-box" [formGroup]="commentForm" (ngSubmit)="submitComment()" novalidate>
+        <h3>Leave a Comment</h3>
+        <p>Worked with Muhammad Kawish or reviewed his portfolio? Leave a quick note below.</p>
+
+        <div class="form-two-col">
+          <div class="form-row">
+            <label for="commentAuthor">Your Name</label>
+            <input type="text" id="commentAuthor" formControlName="author" placeholder="e.g. Alex Morgan" />
+          </div>
+          <div class="form-row">
+            <label for="commentRole">Role / Company (Optional)</label>
+            <input type="text" id="commentRole" formControlName="role" placeholder="e.g. Engineering Lead" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="commentQuote">Comment</label>
+          <textarea id="commentQuote" formControlName="quote" rows="3" placeholder="Share your feedback or collaboration note..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-sm">
+          <span>Post Comment</span>
+          <i class="fas fa-comment-dots" aria-hidden="true"></i>
+        </button>
+        <p class="form-feedback ok" *ngIf="commentFeedback">{{ commentFeedback }}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LET'S TALK & PROJECT BUDGET CONTACT SECTION -->
+<section id="contact" class="page-section">
+  <div class="container">
+    <div class="section-header-split" [appReveal]="0">
+      <div class="header-left">
+        <div class="section-kicker">06 &bull; Let's Talk</div>
+        <h2 class="section-title">Start a project or <span>engineering role.</span></h2>
+      </div>
+      <p class="header-right">
+        Select your project scope, estimated budget range, and preferred communication channel to reach Muhammad Kawish directly.
+      </p>
+    </div>
+
+    <div class="contact-grid" [appReveal]="70">
+      <div class="contact-info-col">
+        <div class="arch-card contact-summary-card">
+          <h3>Direct Channels</h3>
+          <p>Available for Senior Full Stack .NET Developer roles, SaaS/ERP builds, and cloud architecture consulting.</p>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <div class="c-icon"><i class="far fa-envelope" aria-hidden="true"></i></div>
+              <div class="c-text">
+                <small>Email</small>
+                <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+              </div>
+              <button type="button" class="icon-copy" (click)="copyValue(profile.email, 'Email copied')">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div class="c-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+              <div class="c-text">
+                <small>Phone / WhatsApp</small>
+                <a [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
+              </div>
+              <button type="button" class="icon-copy" (click)="copyValue(profile.phone, 'Phone number copied')">Copy</button>
+            </div>
+
+            <div class="contact-item">
+              <div class="c-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
+              <div class="c-text">
+                <small>LinkedIn</small>
+                <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">{{ profile.linkedinDisplay }} &#8599;</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="c-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+              <div class="c-text">
+                <small>Location</small>
+                <span>{{ profile.location }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="arch-card contact-form" [formGroup]="contactForm" (ngSubmit)="submitInquiry(false)" novalidate>
+        <div class="selector-group">
+          <label>1. Project or Engagement Type</label>
+          <div class="choice-pills">
+            <button
+              type="button"
+              class="choice-pill"
+              *ngFor="let pt of contactOptions.projectTypes"
+              [class.active]="selectedProjectType === pt"
+              (click)="selectedProjectType = pt"
+            >
+              {{ pt }}
+            </button>
+          </div>
+        </div>
+
+        <div class="selector-group">
+          <label>2. Estimated Budget (USD) / Contract</label>
+          <div class="choice-pills">
+            <button
+              type="button"
+              class="choice-pill"
+              *ngFor="let tier of contactOptions.budgetTiers"
+              [class.active]="selectedBudget === tier"
+              (click)="selectedBudget = tier"
+            >
+              {{ tier }}
+            </button>
+          </div>
+        </div>
+
+        <div class="selector-group">
+          <label>3. Preferred Communication Channel</label>
+          <div class="choice-pills">
+            <button
+              type="button"
+              class="choice-pill"
+              *ngFor="let ch of contactOptions.communicationChannels"
+              [class.active]="selectedChannel === ch.id"
+              (click)="selectedChannel = ch.id"
+            >
+              <i [class]="ch.icon" aria-hidden="true"></i>
+              <span>{{ ch.label }}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-two-col">
+          <div class="form-row">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" formControlName="name" placeholder="e.g. Sarah Jenkins" />
+          </div>
+          <div class="form-row">
+            <label for="senderEmail">Email Address</label>
+            <input type="email" id="senderEmail" formControlName="email" placeholder="sarah@company.com" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="senderMessage">Project Scope or Role Details</label>
+          <textarea id="senderMessage" formControlName="message" rows="3" placeholder="Tell me about your product, timeline, or engineering requirements..."></textarea>
+        </div>
+
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span>Send via Email</span>
+            <i class="far fa-paper-plane" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn btn-accent btn-lg" (click)="submitInquiry(true)">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            <span>Send on WhatsApp</span>
+          </button>
+        </div>
+
+        <p class="form-feedback" [class.ok]="feedbackStatus === 'ok'" [class.err]="feedbackStatus === 'err'" role="status" aria-live="polite">
+          {{ feedbackMessage }}
+        </p>
+      </form>
+    </div>
+  </div>
+</section>

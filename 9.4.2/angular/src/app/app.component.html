@@ -1,9 +1,171 @@
-<div class="wrapper">
-  <app-header></app-header>
-  <sidebar></sidebar>
-  <div class="content-wrapper">
-    <router-outlet></router-outlet>
+<!-- Top Scroll Progress Line -->
+<div class="scroll-progress" [style.width.%]="scrollPercent" aria-hidden="true"></div>
+
+<!-- Custom Animated Cursor (Desktop Fine Pointer) -->
+<ng-container *ngIf="cursorEnabled">
+  <div
+    id="customCursorRing"
+    class="cursor-ring"
+    [class.visible]="cursorVisible"
+    [class.hovering]="cursorHover"
+    aria-hidden="true"
+  ></div>
+  <div
+    id="customCursorDot"
+    class="cursor-dot"
+    [class.visible]="cursorVisible"
+    [class.hovering]="cursorHover"
+    aria-hidden="true"
+  ></div>
+</ng-container>
+
+<!-- Clean Minimal Top Navbar with Unique MK Green Geometric Logo -->
+<header class="site-header" [class.scrolled]="isScrolled">
+  <div class="container header-inner">
+    <a (click)="scrollToSection('home')" class="brand" role="button" tabindex="0" aria-label="Muhammad Kawish Home">
+      <svg class="brand-svg" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F172A" />
+        <path d="M10 27V13l5.5 7.5L21 13v14" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M25 13v14M31 13l-5.5 7 5.8 7" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="brand-text">
+        <strong>{{ profile.name }}</strong>
+        <small>.NET &amp; Cloud Architect</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Section Navigation">
+      <button
+        type="button"
+        *ngFor="let item of navItems"
+        class="nav-item"
+        [class.active]="activeSection === item.id"
+        (click)="scrollToSection(item.id)"
+      >
+        <span>{{ item.label }}</span>
+        <span class="nav-underline"></span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-sm">
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span class="hide-xs">Resume</span>
+      </a>
+      <button type="button" class="btn btn-primary btn-sm" (click)="scrollToSection('contact')">
+        <span>Let's Talk</span>
+        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="mobile-toggle"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen"
+        aria-label="Toggle Menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
-  <app-footer></app-footer>
-  <div id="sidebar-overlay" (click)="toggleSidebar()"></div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" [class.open]="mobileMenuOpen" [attr.aria-hidden]="!mobileMenuOpen">
+  <nav class="mobile-nav">
+    <button
+      type="button"
+      *ngFor="let item of navItems"
+      class="mobile-link"
+      [class.active]="activeSection === item.id"
+      (click)="scrollToSection(item.id)"
+    >
+      {{ item.label }}
+    </button>
+    <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-sm">
+      Download CV (PDF)
+    </a>
+    <button type="button" class="btn btn-accent btn-sm" (click)="scrollToSection('contact')">
+      Let's Talk &rarr;
+    </button>
+  </nav>
+</div>
+
+<!-- Routed View: One-Page Scroll Portfolio OR Dedicated Project Case Study Screen -->
+<main [@routeAnimations]="routeState">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Floating Quick WhatsApp Action -->
+<a
+  [href]="profile.whatsappUrl"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="floating-fab"
+  aria-label="Chat on WhatsApp"
+  title="Chat with Muhammad Kawish on WhatsApp"
+>
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</a>
+
+<!-- Clean Soft Light Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><button type="button" (click)="scrollToSection('projects')">SaaS &amp; ERP Engineering</button></li>
+          <li><button type="button" (click)="scrollToSection('skills')">ASP.NET Core &amp; Angular</button></li>
+          <li><button type="button" (click)="scrollToSection('experience')">Azure &amp; AWS Cloud</button></li>
+          <li><span>{{ profile.location }}</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></li>
+          <li><a [href]="'tel:' + profile.phone">{{ profile.phone }}</a></li>
+          <li><button type="button" (click)="scrollToSection('contact')">Project &amp; Budget Inquiry &rarr;</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="footer-socials">
+          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a [href]="profile.whatsappUrl" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a [href]="'mailto:' + profile.email" aria-label="Email">
+            <i class="far fa-envelope"></i>
+          </a>
+          <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" aria-label="Download Resume">
+            <i class="far fa-file-pdf"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        &copy; 2026 <strong>{{ profile.name }}</strong>. All rights reserved.
+      </div>
+      <a (click)="scrollToSection('home')" class="footer-logo" role="button" tabindex="0">
+        <svg class="brand-svg sm" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F172A" />
+          <path d="M10 27V13l5.5 7.5L21 13v14" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M25 13v14M31 13l-5.5 7 5.8 7" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>MK &bull; Portfolio</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Toast -->
+<div class="toast" [class.show]="!!toastMessage" role="status" aria-live="polite">
+  {{ toastMessage }}
 </div>

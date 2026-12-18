@@ -1,0 +1,42 @@
+<div class="modal-backdrop" [class.open]="!!project" [attr.aria-hidden]="!project" role="dialog" aria-modal="true" (click)="onBackdropClick($event)">
+  <div class="modal-dialog" *ngIf="project">
+    <button type="button" class="modal-close" (click)="close()" aria-label="Close case study">&times;</button>
+    <span class="modal-kicker">{{ project.domain }}</span>
+    <h2>{{ project.title }}</h2>
+    <p class="modal-subtitle">{{ project.organization }} &bull; {{ project.role }}</p>
+
+    <div class="modal-diagram">
+      <span class="m-node">{{ project.diagramNodes[0] }}</span>
+      <span class="m-arrow">&rarr;</span>
+      <span class="m-node highlight">{{ project.diagramNodes[1] }}</span>
+      <span class="m-arrow">&rarr;</span>
+      <span class="m-node">{{ project.diagramNodes[2] }}</span>
+    </div>
+
+    <div class="modal-section">
+      <h4>Overview</h4>
+      <p>{{ project.overview }}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>Engineering &amp; Architecture Highlights</h4>
+      <ul>
+        <li *ngFor="let item of project.architectureHighlights">{{ item }}</li>
+      </ul>
+    </div>
+
+    <div class="modal-section">
+      <h4>Technology Stack</h4>
+      <div class="modal-tech">
+        <span *ngFor="let tech of project.techStack">{{ tech }}</span>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        Visit {{ project.liveLabel || 'Live Site' }} &#8599;
+      </a>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="close()">Close Case Study</button>
+    </div>
+  </div>
+</div>
