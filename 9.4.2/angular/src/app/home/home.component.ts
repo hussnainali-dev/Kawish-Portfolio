@@ -1,13 +1,12 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { PortfolioService } from '@app/core/services/portfolio.service';
 import { ToastService } from '@app/core/services/toast.service';
 import {
   ContactOptions,
-  EducationCredential,
   EndorsementItem,
-  EngineeringPillar,
   ExperienceItem,
   ProfileSummary,
   ProjectCaseStudy,
@@ -23,12 +22,9 @@ import {
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('skillsGridEl') skillsGridEl?: ElementRef<HTMLElement>;
+  @ViewChild('statsBarEl') statsBarEl?: ElementRef<HTMLElement>;
 
   profile: ProfileSummary;
-  adItems: string[];
-  pillars: EngineeringPillar[];
-  education: EducationCredential;
-  expertise: string[];
   experiences: ExperienceItem[];
   featuredProjects: ProjectCaseStudy[];
   additionalProjects: ProjectCaseStudy[];
@@ -49,12 +45,24 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   techDisplayLevels: Record<string, number> = {};
   private skillsAnimated = false;
   private skillsObserver?: IntersectionObserver;
+  private techSelectSub?: Subscription;
+
+  // Animated stats bar counters (Experience, Apps Shipped, Featured Systems, English Level)
+  statYears = 1;
+  statApps = 1;
+  statSystems = 1;
+  statEnglish = 'A1';
+  statYearsPct = 4;
+  statAppsPct = 4;
+  statSystemsPct = 4;
+  statEnglishPct = 4;
+  private statsAnimated = false;
+  private statsObserver?: IntersectionObserver;
 
   // Expandable experience details toggle
   expandedExpId: string | null = null;
 
-  // Section filters & interactive states
-  aboutTab: 'summary' | 'coverletter' | 'education' = 'summary';
+  // Filters
   activeTechCategory: TechCategory = 'all';
   activeProjectCategory: ProjectCategory = 'all';
 
@@ -69,6 +77,27 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   contactForm: FormGroup;
   feedbackMessage = '';
   feedbackStatus: 'ok' | 'err' | '' = '';
+
+  readonly coreServices = [
+    {
+      icon: 'fas fa-layer-group',
+      title: 'Backend & API Architecture',
+      description:
+        'Scalable ASP.NET Core, C#, Clean Architecture, SOLID services, RESTful APIs, and optimized SQL Server databases.'
+    },
+    {
+      icon: 'fas fa-laptop-code',
+      title: 'Full-Stack SaaS & ERP',
+      description:
+        'Multi-tenant enterprise platforms built with Angular, Flutter Desktop/Mobile, Stripe billing, and DocuSign workflows.'
+    },
+    {
+      icon: 'fas fa-cloud',
+      title: 'Cloud, IoT & DevOps',
+      description:
+        'Microsoft Azure, Azure AI & Translation, AWS IoT/MQTT real-time PLC telemetry, Docker, and Azure Pipelines CI/CD.'
+    }
+  ];
 
   readonly techFilters: { key: TechCategory; label: string }[] = [
     { key: 'all', label: 'All' },
@@ -94,10 +123,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     private toastService: ToastService
   ) {
     this.profile = this.portfolioService.getProfile();
-    this.adItems = this.portfolioService.getAdMarqueeItems();
-    this.pillars = this.portfolioService.getPillars();
-    this.education = this.portfolioService.getEducation();
-    this.expertise = this.portfolioService.getCoreExpertise();
     this.experiences = this.portfolioService.getExperience();
     this.featuredProjects = this.portfolioService.getFeaturedProjects('all');
     this.additionalProjects = this.portfolioService.getAdditionalProjects('all');
@@ -128,13 +153,34 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.techSelectSub = this.portfolioService.selectedTechId$.subscribe((techId) => {
+      if (!techId) return;
+      const allTiles = this.portfolioService.getTechStack('all');
+      const matched = allTiles.find((t) => t.id === techId);
+      if (matched) {
+        this.activeTechCategory = 'all';
+        this.techTiles = allTiles;
+        this.selectedTech = matched;
+        this.cdr.markForCheck();
+      }
+    });
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
       this.typedRole = this.profile.specializations[0];
+      this.statYears = 6;
+      this.statApps = 20;
+      this.statSystems = 11;
+      this.statEnglish = 'C1';
+      this.statYearsPct = 100;
+      this.statAppsPct = 100;
+      this.statSystemsPct = 100;
+      this.statEnglishPct = 95;
       this.portfolioService.getTechStack('all').forEach((t) => {
         this.techDisplayLevels[t.id] = t.level;
       });
       this.skillsAnimated = true;
+      this.statsAnimated = true;
     } else {
       this.typedRole = '';
       this.typeStep();
@@ -143,14 +189,15 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.setupSkillsScrollCounter();
+    this.setupStatsScrollCounter();
     this.cdr.detectChanges();
   }
 
   ngOnDestroy(): void {
-    if (this.typeTimer) {
-      clearTimeout(this.typeTimer);
-    }
+    if (this.typeTimer) clearTimeout(this.typeTimer);
     this.skillsObserver?.disconnect();
+    this.statsObserver?.disconnect();
+    this.techSelectSub?.unsubscribe();
   }
 
   scrollTo(sectionId: string): void {
@@ -158,10 +205,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }
-
-  setAboutTab(tab: 'summary' | 'coverletter' | 'education'): void {
-    this.aboutTab = tab;
   }
 
   setTechCategory(cat: TechCategory): void {
@@ -217,17 +260,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.endorsements = this.portfolioService.getEndorsements();
     this.activeEndorsementIndex = 0;
     this.commentForm.reset();
-    this.commentFeedback = 'Thank you! Your comment has been added to the carousel.';
-    this.toastService.show('Feedback added to Endorsements');
-  }
-
-  getIconClass(icon: EngineeringPillar['icon']): string {
-    switch (icon) {
-      case 'layers': return 'fas fa-layer-group';
-      case 'monitor': return 'fas fa-desktop';
-      case 'cloud': return 'fas fa-cloud';
-      case 'users': return 'fas fa-users';
-    }
+    this.commentFeedback = 'Thank you! Your comment has been added.';
+    this.toastService.show('Comment added to Endorsements');
   }
 
   copyValue(value: string, label: string): void {
@@ -266,6 +300,48 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.contactForm.reset();
   }
 
+  get averageSkillDisplay(): number {
+    if (!this.techTiles.length) return 1;
+    const sum = this.techTiles.reduce((acc, t) => acc + (this.techDisplayLevels[t.id] || 1), 0);
+    return Math.round(sum / this.techTiles.length);
+  }
+
+  private setupStatsScrollCounter(): void {
+    const el = this.statsBarEl?.nativeElement;
+    if (!el || typeof IntersectionObserver === 'undefined' || this.statsAnimated) return;
+
+    const cefrLevels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+    this.statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && !this.statsAnimated) {
+          this.statsAnimated = true;
+          const start = performance.now();
+          const duration = 1800;
+          const step = (now: number) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 2.1);
+            this.statYears = Math.max(1, Math.round(1 + 5 * eased));
+            this.statApps = Math.max(1, Math.round(1 + 19 * eased));
+            this.statSystems = Math.max(1, Math.round(1 + 10 * eased));
+            this.statEnglish = cefrLevels[Math.min(4, Math.floor(eased * 4.99))];
+
+            this.statYearsPct = Math.round(6 + 94 * eased);
+            this.statAppsPct = Math.round(6 + 94 * eased);
+            this.statSystemsPct = Math.round(6 + 94 * eased);
+            this.statEnglishPct = Math.round(6 + 89 * eased);
+
+            this.cdr.markForCheck();
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+          this.statsObserver?.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    this.statsObserver.observe(el);
+  }
+
   private setupSkillsScrollCounter(): void {
     const el = this.skillsGridEl?.nativeElement;
     if (!el || typeof IntersectionObserver === 'undefined' || this.skillsAnimated) return;
@@ -284,7 +360,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private runSkillCounters(tiles: TechSkillTile[]): void {
-    const duration = 780;
+    const duration = 2600;
     const start = performance.now();
     tiles.forEach((t) => {
       this.techDisplayLevels[t.id] = 1;
@@ -292,14 +368,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const step = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased = 1 - Math.pow(1 - progress, 1.8);
       tiles.forEach((t) => {
         this.techDisplayLevels[t.id] = Math.max(1, Math.round(1 + (t.level - 1) * eased));
       });
       this.cdr.markForCheck();
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
+      if (progress < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }

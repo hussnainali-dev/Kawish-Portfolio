@@ -1,7 +1,11 @@
 <!-- Top Scroll Progress Line -->
-<div class="scroll-progress" [style.width.%]="scrollPercent" aria-hidden="true"></div>
+<div
+  class="scroll-progress"
+  [style.width.%]="scrollPercent"
+  aria-hidden="true"
+></div>
 
-<!-- Custom Animated Cursor (Desktop Fine Pointer) -->
+<!-- Custom Animated Cursor -->
 <ng-container *ngIf="cursorEnabled">
   <div
     id="customCursorRing"
@@ -19,22 +23,25 @@
   ></div>
 </ng-container>
 
-<!-- Clean Minimal Top Navbar with Unique MK Green Geometric Logo -->
-<header class="site-header" [class.scrolled]="isScrolled">
+<!-- Transparent Integrated Navbar (Becomes Solid Dark on Scroll) -->
+<header
+  class="site-header"
+  [class.scrolled]="isScrolled"
+  [class.detail-mode]="isProjectDetailRoute"
+>
   <div class="container header-inner">
-    <a (click)="scrollToSection('home')" class="brand" role="button" tabindex="0" aria-label="Muhammad Kawish Home">
-      <svg class="brand-svg" viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F172A" />
-        <path d="M10 27V13l5.5 7.5L21 13v14" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M25 13v14M31 13l-5.5 7 5.8 7" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <span class="brand-text">
-        <strong>{{ profile.name }}</strong>
-        <small>.NET &amp; Cloud Architect</small>
-      </span>
+    <a
+      (click)="scrollToSection('home')"
+      class="brand"
+      role="button"
+      tabindex="0"
+      aria-label="Muhammad Kawish Home"
+    >
+      <img src="assets/img/logo.png" alt="MK Logo" class="brand-logo-img" />
+      <span class="brand-wordmark">M.Kawish</span>
     </a>
 
-    <nav class="nav-links" aria-label="Section Navigation">
+    <nav class="nav-links" aria-label="Primary Navigation">
       <button
         type="button"
         *ngFor="let item of navItems"
@@ -48,13 +55,26 @@
     </nav>
 
     <div class="header-actions">
-      <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-sm">
-        <i class="fas fa-download" aria-hidden="true"></i>
-        <span class="hide-xs">Resume</span>
-      </a>
-      <button type="button" class="btn btn-primary btn-sm" (click)="scrollToSection('contact')">
+      <button
+        type="button"
+        class="header-search-btn"
+        (click)="toggleSearch()"
+        [attr.aria-expanded]="searchOpen"
+        aria-label="Search Portfolio"
+        title="Search projects, skills &amp; experience (Ctrl+K)"
+      >
+        <i
+          class="fas"
+          [ngClass]="searchOpen ? 'fa-times' : 'fa-search'"
+          aria-hidden="true"
+        ></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn-accent btn-sm"
+        (click)="scrollToSection('contact')"
+      >
         <span>Let's Talk</span>
-        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </button>
       <button
         type="button"
@@ -70,7 +90,11 @@
 </header>
 
 <!-- Mobile Drawer -->
-<div class="mobile-drawer" [class.open]="mobileMenuOpen" [attr.aria-hidden]="!mobileMenuOpen">
+<div
+  class="mobile-drawer"
+  [class.open]="mobileMenuOpen"
+  [attr.aria-hidden]="!mobileMenuOpen"
+>
   <nav class="mobile-nav">
     <button
       type="button"
@@ -81,68 +105,319 @@
     >
       {{ item.label }}
     </button>
-    <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-sm">
-      Download CV (PDF)
-    </a>
-    <button type="button" class="btn btn-accent btn-sm" (click)="scrollToSection('contact')">
-      Let's Talk &rarr;
+    <button
+      type="button"
+      class="mobile-link mobile-search-row"
+      (click)="openSearch()"
+    >
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <span>Search Projects &amp; Skills</span>
+    </button>
+    <button
+      type="button"
+      class="btn btn-accent btn-sm"
+      (click)="scrollToSection('contact')"
+    >
+      Let's Talk
     </button>
   </nav>
 </div>
 
-<!-- Routed View: One-Page Scroll Portfolio OR Dedicated Project Case Study Screen -->
-<main [@routeAnimations]="routeState">
+<!-- Search Overlay Modal -->
+<div
+  class="search-backdrop"
+  *ngIf="searchOpen"
+  (click)="closeSearch()"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search portfolio"
+>
+  <div class="search-panel" (click)="$event.stopPropagation()">
+    <div class="search-input-wrap">
+      <i class="fas fa-search search-field-icon" aria-hidden="true"></i>
+      <input
+        #searchInputEl
+        id="portfolioSearchInput"
+        type="search"
+        class="search-input"
+        [value]="searchQuery"
+        (input)="onSearchInput($event)"
+        placeholder="Search projects (e.g. Pamex ERP, OBH), skills (ASP.NET, Angular), or companies..."
+        autocomplete="off"
+      />
+      <button
+        *ngIf="searchQuery"
+        type="button"
+        class="search-clear-btn"
+        (click)="clearSearch()"
+        aria-label="Clear search"
+      >
+        Clear
+      </button>
+      <button
+        type="button"
+        class="search-close-btn"
+        (click)="closeSearch()"
+        aria-label="Close search"
+      >
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="search-results">
+      <div class="search-group" *ngIf="searchProjects.length">
+        <div class="search-group-title">
+          {{ searchQuery ? "Matching Projects" : "Featured Projects" }}
+        </div>
+        <button
+          type="button"
+          class="search-result-row"
+          *ngFor="let proj of searchProjects"
+          (click)="openSearchProject(proj)"
+        >
+          <div>
+            <strong>{{ proj.title }}</strong>
+            <span>{{ proj.domain }} &bull; {{ proj.organization }}</span>
+          </div>
+          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="search-group" *ngIf="searchSkills.length">
+        <div class="search-group-title">
+          {{ searchQuery ? "Matching Tech Skills" : "Core Technologies" }}
+        </div>
+        <div class="search-skill-chips">
+          <button
+            type="button"
+            class="search-skill-chip"
+            *ngFor="let skill of searchSkills"
+            (click)="openSearchSkill(skill)"
+          >
+            <span class="chip-pct">{{ skill.level }}%</span>
+            <span>{{ skill.name }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-group" *ngIf="searchExperiences.length">
+        <div class="search-group-title">Career Experience</div>
+        <button
+          type="button"
+          class="search-result-row"
+          *ngFor="let exp of searchExperiences"
+          (click)="openSearchExperience()"
+        >
+          <div>
+            <strong>{{ exp.role }}</strong>
+            <span>{{ exp.company }} &bull; {{ exp.period }}</span>
+          </div>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="search-empty" *ngIf="searchQuery && !hasSearchResults">
+        No projects, skills, or experience matched &ldquo;{{
+          searchQuery
+        }}&rdquo;.
+      </div>
+    </div>
+
+    <div class="search-footer-hint">
+      <span
+        >Click any project to open its case study, or any skill to inspect
+        proficiency</span
+      >
+      <span>ESC to close</span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Routed View -->
+<main class="main-stage">
   <router-outlet></router-outlet>
 </main>
 
-<!-- Floating Quick WhatsApp Action -->
-<a
-  [href]="profile.whatsappUrl"
-  target="_blank"
-  rel="noopener noreferrer"
-  class="floating-fab"
-  aria-label="Chat on WhatsApp"
-  title="Chat with Muhammad Kawish on WhatsApp"
->
-  <i class="fab fa-whatsapp" aria-hidden="true"></i>
-</a>
+<!-- Floating Go To Top + WhatsApp Actions -->
+<div class="floating-actions">
+  <a
+    [href]="profile.whatsappUrl"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="float-btn wa"
+    aria-label="Chat on WhatsApp"
+    title="WhatsApp Muhammad Kawish"
+  >
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>
+  <button
+    type="button"
+    class="float-btn top"
+    *ngIf="showGoTop"
+    (click)="scrollToTop()"
+    aria-label="Go to top"
+    title="Go to top"
+  >
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+  </button>
+</div>
 
-<!-- Clean Soft Light Footer -->
+<!-- Blocksy Persona Dark Footer (Properly Stacked Below Main) -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div class="footer-col">
-        <h4>Services</h4>
+        <div class="footer-brand-row">
+          <img
+            src="assets/img/logo.png"
+            alt="MK Logo"
+            class="footer-logo-img"
+          />
+          <span class="footer-brand-title">Kawish</span>
+        </div>
+        <p class="footer-blurb">
+          Senior Full Stack .NET Developer &amp; Architect delivering enterprise
+          SaaS, ERP, GovTech, and cloud platforms.
+        </p>
+        <form
+          class="newsletter-box"
+          [formGroup]="newsletterForm"
+          (ngSubmit)="joinUpdates()"
+          novalidate
+        >
+          <label for="footerEmail">Stay updated with new releases</label>
+          <div class="newsletter-row">
+            <input
+              type="email"
+              id="footerEmail"
+              formControlName="email"
+              placeholder="Email address"
+            />
+            <button type="submit" class="btn btn-accent btn-sm">Join</button>
+          </div>
+          <small class="newsletter-msg" *ngIf="newsletterMsg">{{
+            newsletterMsg
+          }}</small>
+        </form>
+      </div>
+
+      <div class="footer-col">
+        <h4>Site Menu</h4>
         <ul>
-          <li><button type="button" (click)="scrollToSection('projects')">SaaS &amp; ERP Engineering</button></li>
-          <li><button type="button" (click)="scrollToSection('skills')">ASP.NET Core &amp; Angular</button></li>
-          <li><button type="button" (click)="scrollToSection('experience')">Azure &amp; AWS Cloud</button></li>
-          <li><span>{{ profile.location }}</span></li>
+          <li>
+            <button type="button" (click)="scrollToSection('home')">
+              Home
+            </button>
+          </li>
+          <li>
+            <button type="button" (click)="scrollToSection('services')">
+              Services
+            </button>
+          </li>
+          <li>
+            <button type="button" (click)="scrollToSection('projects')">
+              Projects
+            </button>
+          </li>
+          <li>
+            <button type="button" (click)="scrollToSection('skills')">
+              Tech Stack
+            </button>
+          </li>
+          <li>
+            <button type="button" (click)="scrollToSection('experience')">
+              Experience
+            </button>
+          </li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4>Capabilities</h4>
         <ul>
-          <li><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></li>
-          <li><a [href]="'tel:' + profile.phone">{{ profile.phone }}</a></li>
-          <li><button type="button" (click)="scrollToSection('contact')">Project &amp; Budget Inquiry &rarr;</button></li>
+          <li><span>ASP.NET Core &amp; Clean Architecture</span></li>
+          <li><span>Angular &amp; Cross-Platform Flutter</span></li>
+          <li><span>Microsoft Azure &amp; AWS IoT</span></li>
+          <li>
+            <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf"
+              >Download Full Resume (PDF)</a
+            >
+          </li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Connect</h4>
+        <h4>Contact &amp; Profiles</h4>
+        <ul>
+          <li>
+            <a [href]="'tel:' + profile.phone">Phone: {{ profile.phone }}</a>
+          </li>
+          <li>
+            <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+          </li>
+          <li>
+            <a
+              [href]="profile.githubUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Git: {{ profile.githubDisplay }}
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="profile.linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn: {{ profile.linkedinDisplay }}
+            </a>
+          </li>
+          <li>
+            <span>{{ profile.location }}</span>
+          </li>
+        </ul>
         <div class="footer-socials">
-          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <a
+            [href]="profile.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <i class="fab fa-github"></i>
+          </a>
+          <a
+            [href]="profile.linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
             <i class="fab fa-linkedin-in"></i>
           </a>
-          <a [href]="profile.whatsappUrl" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <a
+            [href]="profile.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+          >
             <i class="fab fa-whatsapp"></i>
           </a>
-          <a [href]="'mailto:' + profile.email" aria-label="Email">
+          <a
+            [href]="'mailto:' + profile.email"
+            aria-label="Email"
+            title="Email"
+          >
             <i class="far fa-envelope"></i>
           </a>
-          <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" aria-label="Download Resume">
+          <a
+            [href]="profile.resumePdfPath"
+            download="Muhammad_Kawish_CV.pdf"
+            aria-label="Resume"
+            title="Download CV"
+          >
             <i class="far fa-file-pdf"></i>
           </a>
         </div>
@@ -151,21 +426,27 @@
 
     <div class="footer-bottom">
       <div class="footer-copy">
-        &copy; 2026 <strong>{{ profile.name }}</strong>. All rights reserved.
+        Copyright &copy; 2026 &bull; <strong>{{ profile.name }}</strong>
       </div>
-      <a (click)="scrollToSection('home')" class="footer-logo" role="button" tabindex="0">
-        <svg class="brand-svg sm" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0F172A" />
-          <path d="M10 27V13l5.5 7.5L21 13v14" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M25 13v14M31 13l-5.5 7 5.8 7" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <span>MK &bull; Portfolio</span>
-      </a>
+      <div class="footer-legal">
+        <button type="button" (click)="scrollToSection('services')">
+          About
+        </button>
+        <span>|</span>
+        <button type="button" (click)="scrollToSection('contact')">
+          Let's Talk
+        </button>
+      </div>
     </div>
   </div>
 </footer>
 
 <!-- Floating Toast -->
-<div class="toast" [class.show]="!!toastMessage" role="status" aria-live="polite">
+<div
+  class="toast"
+  [class.show]="!!toastMessage"
+  role="status"
+  aria-live="polite"
+>
   {{ toastMessage }}
 </div>

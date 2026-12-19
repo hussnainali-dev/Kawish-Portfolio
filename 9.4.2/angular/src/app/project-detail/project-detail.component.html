@@ -1,24 +1,23 @@
 <section class="detail-page" *ngIf="project">
   <div class="container">
     <div class="detail-topbar">
-      <button type="button" class="btn btn-secondary btn-sm" (click)="backToProjects()">
+      <button type="button" class="btn btn-dark btn-sm" (click)="backToProjects()">
         <i class="fas fa-arrow-left" aria-hidden="true"></i>
         <span>Back to Portfolio</span>
       </button>
 
       <div class="topbar-right">
         <button type="button" class="btn btn-accent btn-sm" (click)="discussProject()">
-          <i class="fas fa-comments" aria-hidden="true"></i>
           <span>Let's Talk About Similar Work</span>
         </button>
-        <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">
           <span>Visit {{ project.liveLabel || 'Live Platform' }}</span>
           <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
         </a>
       </div>
     </div>
 
-    <div class="arch-card detail-hero">
+    <div class="persona-card detail-hero">
       <div class="detail-hero-grid">
         <div>
           <div class="detail-meta-row">
@@ -47,13 +46,13 @@
         </div>
 
         <div class="detail-mockup-wrap" *ngIf="project.mockupImage">
-          <img [src]="project.mockupImage" [alt]="project.title + ' UI Mockup'" class="detail-mockup-img" />
+          <img [src]="project.mockupImage" [alt]="project.title + ' Preview'" class="detail-mockup-img" />
         </div>
       </div>
     </div>
 
     <div class="detail-grid">
-      <article class="arch-card detail-card">
+      <article class="persona-card detail-card">
         <h2>Engineering &amp; Architecture Highlights</h2>
         <ul class="detail-list">
           <li *ngFor="let item of project.architectureHighlights">{{ item }}</li>
@@ -61,14 +60,14 @@
       </article>
 
       <aside class="detail-side">
-        <div class="arch-card detail-card">
+        <div class="persona-card detail-card">
           <h3>Technology Stack</h3>
           <div class="stack-chips">
             <span *ngFor="let tech of project.techStack">{{ tech }}</span>
           </div>
         </div>
 
-        <div class="arch-card detail-card">
+        <div class="persona-card detail-card">
           <h3>Project Snapshot</h3>
           <dl class="snapshot-list">
             <div>
@@ -93,11 +92,11 @@
     </div>
 
     <div class="detail-pager">
-      <button type="button" class="arch-card pager-card" *ngIf="prevProject" (click)="goToProject(prevProject.slug)">
+      <button type="button" class="persona-card pager-card" *ngIf="prevProject" (click)="goToProject(prevProject.slug)">
         <small>&larr; Previous Project</small>
         <strong>{{ prevProject.title }}</strong>
       </button>
-      <button type="button" class="arch-card pager-card right" *ngIf="nextProject" (click)="goToProject(nextProject.slug)">
+      <button type="button" class="persona-card pager-card right" *ngIf="nextProject" (click)="goToProject(nextProject.slug)">
         <small>Next Project &rarr;</small>
         <strong>{{ nextProject.title }}</strong>
       </button>

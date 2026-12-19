@@ -10,6 +10,10 @@ export interface ProfileSummary {
   email: string;
   phone: string;
   whatsappUrl: string;
+  github: string;
+  githubUrl: string;
+  githubDisplay: string;
+  linkedin: string;
   linkedinUrl: string;
   linkedinDisplay: string;
   avatarPath: string;

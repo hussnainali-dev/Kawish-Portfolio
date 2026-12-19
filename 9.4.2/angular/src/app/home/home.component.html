@@ -1,254 +1,310 @@
-﻿<!-- 1. HERO SECTION: Stage composition, social rail, large pop-out portrait -->
+﻿
+<!-- HERO SECTION -->
 <section id="home" class="hero-section">
-  <!-- Vertical Social Rail on Left Edge -->
-  <aside class="social-rail" aria-label="Quick Social Links">
-    <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a [href]="profile.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <a [href]="'mailto:' + profile.email">Email</a>
-    <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf">Resume</a>
-  </aside>
-
   <div class="container hero-grid">
-    <div class="hero-left">
-      <div class="hello-badge" [appReveal]="0">
-        <span class="pulse-dot"></span>
-        <span>Hey There! &bull; {{ profile.availability }}</span>
-      </div>
 
-      <h1 class="hero-name" [appReveal]="60">
-        I'm <span class="accent-ink">{{ profile.name }}</span>
+    <!-- LEFT CONTENT -->
+    <div class="hero-left">
+
+      <span class="hero-experience" [appReveal]="0">
+        <i class="fas fa-award"></i>
+        <span>6+ Years Experience</span>
+      </span>
+
+      <span class="hero-eyebrow" [appReveal]="50">
+        Hello, my name is
+      </span>
+
+      <h1 class="hero-name" [appReveal]="100">
+        Muhammad<br />Kawish
       </h1>
 
-      <div class="typewriter-line" [appReveal]="120" aria-live="polite">
+      <div class="hero-role-row" [appReveal]="150"
+           aria-live="polite">
+        <span class="role-prefix">I'm a</span>
         <span class="typed-text">{{ typedRole }}</span>
         <span class="typed-caret" aria-hidden="true"></span>
       </div>
 
-      <p class="hero-tagline" [appReveal]="180">
-        Engineering scalable enterprise SaaS, ERP, GovTech &amp; cloud platforms across ASP.NET Core, Angular, Flutter, Azure, and AWS.
+      <p class="hero-summary" [appReveal]="180">
+        Building modern, scalable and high-performance
+        digital solutions with cutting-edge technologies.
       </p>
 
-      <div class="hero-actions" [appReveal]="240">
-        <button type="button" class="btn btn-accent btn-lg" (click)="scrollTo('projects')">
-          <span>Explore Projects</span>
-          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </button>
-        <button type="button" class="btn btn-primary btn-lg" (click)="scrollTo('contact')">
-          <span>Let's Talk</span>
-          <i class="fas fa-comments" aria-hidden="true"></i>
-        </button>
-        <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-lg">
-          <i class="fas fa-file-pdf" aria-hidden="true"></i>
-          <span>Download CV</span>
-        </a>
-      </div>
+      <!-- SOCIAL ICONS -->
+      <div class="hero-socials" [appReveal]="200">
 
-      <div class="hero-highlights" [appReveal]="300">
-        <span><strong>6+</strong> Years Experience</span>
-        <span class="sep">&bull;</span>
-        <span><strong>20+</strong> Apps Delivered</span>
-        <span class="sep">&bull;</span>
-        <span><strong>C1</strong> English Proficiency</span>
+        <a class="github-link"
+           [href]="profile.githubUrl"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+
+        <a class="linkedin-link"
+           [href]="profile.linkedinUrl"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+
+        <a class="whatsapp-link"
+           [href]="profile.whatsappUrl"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+
+        <a class="email-link"
+           [href]="'mailto:' + profile.email"
+           aria-label="Email">
+          <i class="far fa-envelope"></i>
+        </a>
+
+        <a class="cv-link"
+           [href]="profile.resumePdfPath"
+           download="Muhammad_Kawish_CV.pdf"
+           aria-label="Download CV">
+          <i class="far fa-file-pdf"></i>
+        </a>
+
       </div>
     </div>
 
-    <!-- Hero Stage: arch frame, pop-out portrait, floating cards, glass name plate -->
-    <div class="hero-right" [appReveal]="120">
-      <div class="stage">
-        <div class="stage-ring" aria-hidden="true"></div>
-        <div class="stage-dots" aria-hidden="true"></div>
-        <div class="stage-arch" aria-hidden="true"></div>
+    <!-- RIGHT PORTRAIT -->
+    <div class="hero-right" [appReveal]="150">
 
+      <div class="portrait-wrap">
+
+        <!-- Soft Studio Warm Ambient Glow -->
+        <div class="portrait-glow" aria-hidden="true"></div>
+
+        <!-- Floating Decorative Sparks -->
+        <span class="portrait-particle particle-one" aria-hidden="true"></span>
+        <span class="portrait-particle particle-two" aria-hidden="true"></span>
+        <span class="portrait-particle particle-three" aria-hidden="true"></span>
+        <span class="portrait-particle particle-four" aria-hidden="true"></span>
+
+        <!-- Floating Technology Badges -->
+        <div class="floating-tech tech-one">Angular</div>
+        <div class="floating-tech tech-two">.NET</div>
+        <div class="floating-tech tech-three">C#</div>
+        <div class="floating-tech tech-four">SQL</div>
+        <div class="floating-tech tech-five">JS</div>
+        <div class="floating-tech tech-six">TS</div>
+
+        <!-- Main Portrait Grounded Flush to Bottom Screen Line -->
         <img
           [src]="profile.avatarPath"
-          alt="Muhammad Kawish — Senior Full Stack .NET Developer"
-          class="stage-portrait"
+          alt="Muhammad Kawish - Senior Full Stack .NET Developer"
+          class="hero-portrait"
         />
 
-        <div class="float-card fc-exp" aria-hidden="true">
-          <strong>6+</strong>
-          <span>Years of<br />Experience</span>
-        </div>
-
-        <div class="float-card fc-apps" aria-hidden="true">
-          <strong>20+</strong>
-          <span>Apps<br />Delivered</span>
-        </div>
-
-        <span class="float-chip fc-chip-a" aria-hidden="true"><i class="fas fa-code"></i> ASP.NET Core</span>
-        <span class="float-chip fc-chip-b" aria-hidden="true"><i class="fas fa-cloud"></i> Azure &amp; AWS</span>
-        <span class="float-chip fc-chip-c" aria-hidden="true"><i class="fas fa-mobile-screen"></i> Flutter</span>
-
-        <div class="stage-nameplate">
-          <div class="np-text">
-            <strong>{{ profile.name }}</strong>
-            <span>{{ profile.roleTitle }}</span>
-          </div>
-          <span class="np-status"><i class="pulse-dot"></i> Open to work</span>
-        </div>
       </div>
     </div>
+
   </div>
 </section>
 
-<!-- SCROLLING HIGHLIGHT RIBBON -->
-<section class="ad-ribbon" aria-label="Core Capabilities Banner">
-  <div class="ad-track">
-    <div class="ad-group" *ngFor="let repeat of [1, 2]">
-      <ng-container *ngFor="let item of adItems">
-        <span class="ad-spark" aria-hidden="true">&#10022;</span>
-        <span class="ad-label">{{ item }}</span>
-      </ng-container>
-    </div>
-  </div>
-</section>
 
-<!-- 2. ABOUT SECTION -->
-<section id="about" class="page-section section-soft">
+<!-- 01. SERVICES + STATS BANNER -->
+<section id="services" class="page-section">
   <div class="container">
-    <div class="section-header-split" [appReveal]="0">
-      <div class="header-left">
-        <div class="section-kicker">01 &bull; About Me</div>
-        <h2 class="section-title">Solving enterprise problems with <span>clean architecture.</span></h2>
+    <div class="persona-header" [appReveal]="0">
+      <span class="persona-watermark" aria-hidden="true">Services</span>
+      <div class="persona-header-left">
+        <span class="section-index">01.</span>
+        <h2 class="section-heading">Services</h2>
       </div>
-      <div class="about-quick-meta">
-        <div>
-          <strong>6+</strong>
-          <span>Years Experience</span>
-        </div>
-        <div>
-          <strong>20+</strong>
-          <span>Apps Shipped</span>
-        </div>
-        <a [href]="'tel:' + profile.phone" class="quick-phone">
-          <i class="fas fa-phone" aria-hidden="true"></i>
-          <span>{{ profile.phone }}</span>
+      <div class="persona-header-right">
+        <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-dark btn-sm">
+          Download Full CV
         </a>
       </div>
     </div>
 
-    <div class="about-grid">
-      <div class="pillars-grid">
-        <article class="arch-card pillar-card" *ngFor="let pillar of pillars; let i = index" [appReveal]="i * 65" appTilt>
-          <div class="icon-box">
-            <i [class]="getIconClass(pillar.icon)" aria-hidden="true"></i>
-          </div>
-          <h3>{{ pillar.title }}</h3>
-          <p>{{ pillar.description }}</p>
-        </article>
+    <div class="services-grid">
+      <article class="persona-card service-card" *ngFor="let srv of coreServices; let i = index" [appReveal]="i * 75">
+        <div class="service-icon">
+          <i [class]="srv.icon" aria-hidden="true"></i>
+        </div>
+        <h3>{{ srv.title }}</h3>
+        <p>{{ srv.description }}</p>
+      </article>
+    </div>
+
+    <!-- Elevated #1f1f1f Stats Banner with Scroll-Triggered Counting & Orange Lines -->
+    <div class="stats-banner" #statsBarEl [appReveal]="120">
+      <div class="stat-item">
+        <span class="stat-label">Experience</span>
+        <strong class="stat-value">{{ statYears }}+ Yrs</strong>
+        <div class="stat-orange-track"><div class="stat-orange-fill" [style.width.%]="statYearsPct"></div></div>
       </div>
-
-      <div class="arch-card profile-panel" [appReveal]="120">
-        <div class="tab-header" role="tablist" aria-label="Profile Tabs">
-          <button type="button" class="tab-btn" [class.active]="aboutTab === 'summary'" (click)="setAboutTab('summary')">
-            Summary
-          </button>
-          <button type="button" class="tab-btn" [class.active]="aboutTab === 'coverletter'" (click)="setAboutTab('coverletter')">
-            Cover Letter
-          </button>
-          <button type="button" class="tab-btn" [class.active]="aboutTab === 'education'" (click)="setAboutTab('education')">
-            Education
-          </button>
-        </div>
-
-        <div class="tab-body">
-          <div class="tab-pane" *ngIf="aboutTab === 'summary'">
-            <span class="pane-kicker">Professional Summary</span>
-            <h3>{{ profile.roleTitle }}</h3>
-            <p *ngFor="let para of profile.executiveSummary">{{ para }}</p>
-            <div class="expertise-tags">
-              <span *ngFor="let item of expertise">{{ item }}</span>
-            </div>
-          </div>
-
-          <div class="tab-pane" *ngIf="aboutTab === 'coverletter'">
-            <span class="pane-kicker">Executive Cover Note</span>
-            <h3>Tailored Application Statement</h3>
-            <p *ngFor="let line of profile.coverLetter; let last = last" [class.signature]="last">
-              {{ line }}
-            </p>
-          </div>
-
-          <div class="tab-pane" *ngIf="aboutTab === 'education'">
-            <span class="pane-kicker">Academic &amp; Language Credentials</span>
-            <div class="edu-item">
-              <div class="edu-badge">{{ education.badge }}</div>
-              <div>
-                <h4>{{ education.degree }}</h4>
-                <p>{{ education.institution }}</p>
-                <small>{{ education.focus }}</small>
-              </div>
-            </div>
-            <div class="lang-grid">
-              <div class="lang-card" *ngFor="let lang of education.languages">
-                <strong>{{ lang.name }}</strong>
-                <span>{{ lang.level }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="stat-item">
+        <span class="stat-label">Apps Shipped</span>
+        <strong class="stat-value">{{ statApps }}+</strong>
+        <div class="stat-orange-track"><div class="stat-orange-fill" [style.width.%]="statAppsPct"></div></div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">Featured Systems</span>
+        <strong class="stat-value">{{ statSystems }}</strong>
+        <div class="stat-orange-track"><div class="stat-orange-fill" [style.width.%]="statSystemsPct"></div></div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">English Level</span>
+        <strong class="stat-value">{{ statEnglish }}</strong>
+        <div class="stat-orange-track"><div class="stat-orange-fill" [style.width.%]="statEnglishPct"></div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3. TECH STACK SECTION (Scroll-Triggered 1% -> Target% Counters Beside Every Icon) -->
-<section id="skills" class="page-section">
+<!-- 02. PORTFOLIO PROJECTS (3x2 Symmetrical Grid; Click Anywhere -> /projects/:slug) -->
+<section id="projects" class="page-section">
   <div class="container">
-    <div class="section-header-split" [appReveal]="0">
-      <div class="header-left">
-        <div class="section-kicker">02 &bull; Tech Stack</div>
-        <h2 class="section-title">Technologies I <span>work with daily.</span></h2>
+    <div class="persona-header" [appReveal]="0">
+      <span class="persona-watermark" aria-hidden="true">Projects</span>
+      <div class="persona-header-left">
+        <span class="section-index">02.</span>
+        <h2 class="section-heading">Featured Work</h2>
       </div>
-      <p class="header-right">
-        Core competencies across ASP.NET Core backend engineering, Angular &amp; Flutter UIs, SQL Server optimization, and Azure/AWS clouds.
-      </p>
+      <div class="persona-header-right">
+        <div class="filter-group" role="group" aria-label="Filter projects">
+          <button
+            type="button"
+            class="filter-pill"
+            *ngFor="let f of projectFilters"
+            [class.active]="activeProjectCategory === f.key"
+            (click)="setProjectCategory(f.key)"
+          >
+            {{ f.label }}
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="tech-controls" [appReveal]="50">
-      <div class="tech-filter-pills" role="group" aria-label="Filter technologies">
+    <div class="portfolio-grid">
+      <article
+        class="persona-card portfolio-card"
+        *ngFor="let project of featuredProjects"
+        (click)="openProjectDetail(project)"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="openProjectDetail(project)"
+      >
+        <div class="portfolio-thumb">
+          <img
+            [src]="project.mockupImage"
+            [alt]="project.title + ' Preview'"
+            class="portfolio-img"
+            loading="lazy"
+          />
+          <span class="thumb-overlay-btn" aria-hidden="true">
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+
+        <div class="portfolio-caption-row">
+          <div>
+            <span class="portfolio-cat">{{ project.domain }}</span>
+            <h3>{{ project.title }}</h3>
+          </div>
+          <span class="portfolio-org-tag">{{ project.organization }}</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Additional Shipped Systems (Balanced Full-Width Rows) -->
+    <div class="shipped-subhead" *ngIf="additionalProjects.length">
+      <h3>More Shipped Systems</h3>
+      <span>Click any platform row to open its full case study screen</span>
+    </div>
+
+    <div class="shipped-rows" *ngIf="additionalProjects.length">
+      <article
+        class="persona-card shipped-row"
+        *ngFor="let app of additionalProjects"
+        (click)="openProjectDetail(app)"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="openProjectDetail(app)"
+      >
+        <div class="row-left">
+          <span class="row-badge">{{ app.domain }}</span>
+          <div class="row-info">
+            <h4>{{ app.title }}</h4>
+            <p>{{ app.shortSummary }}</p>
+          </div>
+        </div>
+        <div class="row-right">
+          <span class="row-org">{{ app.organization }}</span>
+          <div class="row-tech">
+            <span *ngFor="let t of app.techStack.slice(0, 3)">{{ t }}</span>
+          </div>
+          <span class="row-arrow" aria-hidden="true"><i class="fas fa-arrow-up-right-from-square"></i></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03. TECH STACK (CV Icons + Live Scroll-Triggered 1% -> Target% Counters) -->
+<section id="skills" class="page-section section-deep">
+  <div class="container">
+    <div class="persona-header" [appReveal]="0">
+      <span class="persona-watermark" aria-hidden="true">Skills</span>
+      <div class="persona-header-left">
+        <span class="section-index">03.</span>
+        <h2 class="section-heading">Tech Stack</h2>
+      </div>
+      <div class="persona-header-right">
+        <div class="filter-group" role="group" aria-label="Filter tech stack">
+          <button
+            type="button"
+            class="filter-pill"
+            *ngFor="let f of techFilters"
+            [class.active]="activeTechCategory === f.key"
+            (click)="setTechCategory(f.key)"
+          >
+            {{ f.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Borderless Icons + Inline 1% -> Target% Counting Strip (Blocksy Persona Orange Line) -->
+    <div class="tech-strip-shell" #skillsGridEl [appReveal]="70">
+      <div class="tech-strip-grid">
         <button
           type="button"
-          class="tech-filter-btn"
-          *ngFor="let f of techFilters"
-          [class.active]="activeTechCategory === f.key"
-          (click)="setTechCategory(f.key)"
+          class="tech-strip-cell"
+          *ngFor="let tile of techTiles"
+          [class.selected]="selectedTech.id === tile.id"
+          (click)="selectTech(tile)"
         >
-          {{ f.label }}
+          <app-tech-icon [iconKey]="tile.iconKey"></app-tech-icon>
+          <div class="strip-label-row">
+            <span class="strip-pct">{{ techDisplayLevels[tile.id] || 1 }}%</span>
+            <span class="strip-name">{{ tile.name }}</span>
+          </div>
+          <span class="strip-orange-line" [style.width.%]="techDisplayLevels[tile.id] || 1" aria-hidden="true"></span>
         </button>
       </div>
-      <span class="tech-hint">Scroll animates 1%&ndash;96% capability &bull; Click any card for usage details</span>
     </div>
 
-    <div class="tech-grid" #skillsGridEl [appReveal]="90">
-      <button
-        type="button"
-        class="arch-card tech-tile"
-        *ngFor="let tile of techTiles"
-        [class.selected]="selectedTech.id === tile.id"
-        (click)="selectTech(tile)"
-      >
-        <div class="tile-top-row">
-          <app-tech-icon [iconKey]="tile.iconKey"></app-tech-icon>
-          <span class="tile-pct">{{ techDisplayLevels[tile.id] || 1 }}%</span>
-        </div>
-        <span class="tech-name">{{ tile.name }}</span>
-        <div class="tile-mini-track">
-          <div class="tile-mini-fill" [style.width.%]="techDisplayLevels[tile.id] || 1"></div>
-        </div>
-      </button>
-    </div>
-
-    <div class="tech-inspector" *ngIf="selectedTech" [appReveal]="120">
+    <!-- Interactive Capability Inspector -->
+    <div class="persona-card tech-inspector" *ngIf="selectedTech" [appReveal]="110">
       <div class="inspector-left">
         <div class="inspector-head">
           <strong>{{ selectedTech.name }}</strong>
           <span class="inspector-badge">{{ selectedTech.categoryLabel }}</span>
-          <span class="inspector-badge soft">{{ selectedTech.stackBadge }}</span>
+          <span class="inspector-badge muted">{{ selectedTech.stackBadge }}</span>
         </div>
         <p>{{ selectedTech.usage }}</p>
       </div>
-
       <div class="inspector-right">
         <div class="cap-top">
           <span>Capability Level</span>
@@ -262,281 +318,97 @@
   </div>
 </section>
 
-<!-- 4. EXPERIENCE SECTION: Clean, Scannable 3-Card Trajectory + Full CV Download -->
-<section id="experience" class="page-section section-soft">
+<!-- 04. CAREER EXPERIENCE & FEEDBACK -->
+<section id="experience" class="page-section">
   <div class="container">
-    <div class="section-header-split" [appReveal]="0">
-      <div class="header-left">
-        <div class="section-kicker">03 &bull; Career Trajectory</div>
-        <h2 class="section-title">6+ years of <span>production impact.</span></h2>
+    <div class="persona-header" [appReveal]="0">
+      <span class="persona-watermark" aria-hidden="true">Career</span>
+      <div class="persona-header-left">
+        <span class="section-index">04.</span>
+        <h2 class="section-heading">Experience</h2>
       </div>
-      <div class="header-right-actions">
-        <p>Concise summary of roles across enterprise SaaS, IoT, and government platforms.</p>
-        <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-secondary btn-sm">
+      <div class="persona-header-right">
+        <a [href]="profile.resumePdfPath" download="Muhammad_Kawish_CV.pdf" class="btn btn-dark btn-sm">
           <i class="fas fa-file-pdf" aria-hidden="true"></i>
-          <span>Download Complete CV (PDF)</span>
+          <span>Download Complete CV</span>
         </a>
       </div>
     </div>
 
     <div class="exp-cards-grid">
-      <article class="arch-card exp-card" *ngFor="let exp of experiences; let i = index" [appReveal]="i * 80" appTilt>
-        <div class="exp-card-top">
-          <span class="role-period" [class.badge-live]="exp.current">{{ exp.period }}</span>
+      <article class="persona-card exp-card" *ngFor="let exp of experiences; let i = index" [appReveal]="i * 75">
+        <div class="exp-top">
+          <span class="exp-period" [class.live]="exp.current">{{ exp.period }}</span>
           <span class="exp-mode">{{ exp.mode }}</span>
         </div>
-
         <h3>{{ exp.role }}</h3>
-        <div class="role-company">{{ exp.company }}</div>
-        <p class="role-summary">{{ exp.summary }}</p>
+        <div class="exp-company">{{ exp.company }}</div>
+        <p class="exp-summary">{{ exp.summary }}</p>
 
-        <div class="role-stack">
+        <div class="exp-stack">
           <span *ngFor="let tech of exp.stack.slice(0, 5)">{{ tech }}</span>
         </div>
 
-        <div class="exp-card-footer">
-          <button type="button" class="exp-toggle-btn" (click)="toggleExpDetails(exp.id)">
-            <span>{{ expandedExpId === exp.id ? 'Hide Highlights' : 'View Key Highlights' }}</span>
-            <i class="fas" [ngClass]="expandedExpId === exp.id ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
-          </button>
-        </div>
-
-        <ul class="role-highlights" *ngIf="expandedExpId === exp.id">
-          <li *ngFor="let bullet of exp.highlights">{{ bullet }}</li>
+        <ul class="exp-bullets">
+          <li *ngFor="let bullet of exp.highlights.slice(0, expandedExpId === exp.id ? exp.highlights.length : 2)">{{ bullet }}</li>
         </ul>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- 5. FEATURED PORTFOLIO PROJECTS -->
-<section id="projects" class="page-section">
-  <div class="container">
-    <div class="section-header-split" [appReveal]="0">
-      <div class="header-left">
-        <div class="section-kicker">04 &bull; Project</div>
-        <h2 class="section-title">My Featured <span>Portfolio.</span></h2>
-      </div>
-      <div class="project-filter-bar" role="group" aria-label="Filter projects by domain">
         <button
           type="button"
-          class="tech-filter-btn"
-          *ngFor="let f of projectFilters"
-          [class.active]="activeProjectCategory === f.key"
-          (click)="setProjectCategory(f.key)"
+          class="exp-toggle"
+          *ngIf="exp.highlights.length > 2"
+          (click)="toggleExpDetails(exp.id)"
         >
-          {{ f.label }}
+          <span>{{ expandedExpId === exp.id ? 'Show Less' : 'View All Highlights (' + exp.highlights.length + ')' }}</span>
+          <i class="fas" [ngClass]="expandedExpId === exp.id ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
         </button>
-      </div>
-    </div>
-
-    <div class="portfolio-grid">
-      <article
-        class="arch-card portfolio-card"
-        *ngFor="let project of featuredProjects"
-        (click)="openProjectDetail(project)"
-        role="button"
-        tabindex="0"
-        (keydown.enter)="openProjectDetail(project)"
-      >
-        <div class="portfolio-image-wrap">
-          <img
-            [src]="project.mockupImage"
-            [alt]="project.title + ' Preview'"
-            class="portfolio-image"
-            loading="lazy"
-          />
-        </div>
-
-        <div class="portfolio-card-footer">
-          <div class="portfolio-meta">
-            <span class="portfolio-domain">{{ project.domain }}</span>
-            <h3>{{ project.title }}</h3>
-          </div>
-          <span class="portfolio-arrow-btn" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
-        </div>
-      </article>
-    </div>
-
-    <div class="sub-section-title" *ngIf="additionalProjects.length">
-      <h3>More Shipped Production Systems</h3>
-      <p>Click any platform row to open its full case study and architecture screen.</p>
-    </div>
-
-    <div class="shipped-rows" *ngIf="additionalProjects.length">
-      <article
-        class="arch-card shipped-row"
-        *ngFor="let app of additionalProjects"
-        (click)="openProjectDetail(app)"
-        role="button"
-        tabindex="0"
-        (keydown.enter)="openProjectDetail(app)"
-      >
-        <div class="row-left">
-          <span class="mini-badge">{{ app.domain }}</span>
-          <div class="row-title-block">
-            <h4>{{ app.title }}</h4>
-            <p>{{ app.shortSummary }}</p>
-          </div>
-        </div>
-        <div class="row-right">
-          <span class="row-org">{{ app.organization }}</span>
-          <div class="mini-tech">
-            <span *ngFor="let t of app.techStack.slice(0, 3)">{{ t }}</span>
-          </div>
-          <span class="portfolio-arrow-btn sm" aria-hidden="true">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-          </span>
-        </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 6. ENDORSEMENTS & VISITOR COMMENTS SECTION -->
-<section id="testimonials" class="page-section section-soft">
+<!-- 05. LET'S TALK ABOUT YOUR PROJECT (Blocksy Persona #1f1f1f CTA Card + Budget & Channel Selector) -->
+<section id="contact" class="page-section contact-section">
   <div class="container">
-    <div class="section-header-split" [appReveal]="0">
-      <div class="header-left">
-        <div class="section-kicker">05 &bull; Feedback &amp; Endorsements</div>
-        <h2 class="section-title">Delivery highlights &amp; <span>comments.</span></h2>
-      </div>
-      <p class="header-right">
-        Key engineering outcomes across Pamex Soft, Sumato Solutions, and Techswivel — plus space to leave your own feedback.
-      </p>
-    </div>
+    <div class="persona-card contact-banner" [appReveal]="0">
+      <div class="contact-left">
+        <span class="section-index">05.</span>
+        <h2 class="contact-title">Let's talk about your project</h2>
+        <p class="contact-desc">
+          Available for Senior Full Stack .NET Developer roles, multi-tenant SaaS &amp; ERP builds, and cloud architecture consulting.
+        </p>
 
-    <div class="endorsements-grid" [appReveal]="70">
-      <div class="arch-card carousel-box">
-        <div class="carousel-top">
-          <div class="endorser-avatar">{{ endorsements[activeEndorsementIndex].initials }}</div>
-          <div>
-            <strong>{{ endorsements[activeEndorsementIndex].author }}</strong>
-            <span>{{ endorsements[activeEndorsementIndex].role }}</span>
-            <small>{{ endorsements[activeEndorsementIndex].company }}</small>
+        <div class="direct-channels">
+          <div class="channel-row">
+            <span>Email:</span>
+            <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+            <button type="button" class="copy-chip" (click)="copyValue(profile.email, 'Email copied')">Copy</button>
           </div>
-          <span class="endorse-tag">{{ endorsements[activeEndorsementIndex].highlight }}</span>
-        </div>
-
-        <blockquote class="endorse-quote">
-          &ldquo;{{ endorsements[activeEndorsementIndex].quote }}&rdquo;
-        </blockquote>
-
-        <div class="carousel-controls">
-          <div class="carousel-dots" role="tablist" aria-label="Select endorsement">
-            <button
-              type="button"
-              *ngFor="let item of endorsements; let i = index"
-              class="dot-btn"
-              [class.active]="activeEndorsementIndex === i"
-              (click)="selectEndorsement(i)"
-              [attr.aria-label]="'Show endorsement ' + (i + 1)"
-            ></button>
+          <div class="channel-row">
+            <span>Git:</span>
+            <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer">{{ profile.githubDisplay }}</a>
+            <button type="button" class="copy-chip" (click)="copyValue(profile.githubUrl, 'GitHub URL copied')">Copy</button>
           </div>
-
-          <div class="carousel-arrows">
-            <button type="button" class="circle-nav-btn" (click)="prevEndorsement()" aria-label="Previous endorsement">
-              <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" class="circle-nav-btn" (click)="nextEndorsement()" aria-label="Next endorsement">
-              <i class="fas fa-chevron-right"></i>
-            </button>
+          <div class="channel-row">
+            <span>LinkedIn:</span>
+            <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">{{ profile.linkedinDisplay }}</a>
+            <button type="button" class="copy-chip" (click)="copyValue(profile.linkedinUrl, 'LinkedIn URL copied')">Copy</button>
+          </div>
+          <div class="channel-row">
+            <span>Phone:</span>
+            <a [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
+            <button type="button" class="copy-chip" (click)="copyValue(profile.phone, 'Phone copied')">Copy</button>
+          </div>
+          <div class="channel-row">
+            <span>Location:</span>
+            <strong>{{ profile.location }}</strong>
           </div>
         </div>
       </div>
 
-      <form class="arch-card comment-box" [formGroup]="commentForm" (ngSubmit)="submitComment()" novalidate>
-        <h3>Leave a Comment</h3>
-        <p>Worked with Muhammad Kawish or reviewed his portfolio? Leave a quick note below.</p>
-
-        <div class="form-two-col">
-          <div class="form-row">
-            <label for="commentAuthor">Your Name</label>
-            <input type="text" id="commentAuthor" formControlName="author" placeholder="e.g. Alex Morgan" />
-          </div>
-          <div class="form-row">
-            <label for="commentRole">Role / Company (Optional)</label>
-            <input type="text" id="commentRole" formControlName="role" placeholder="e.g. Engineering Lead" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label for="commentQuote">Comment</label>
-          <textarea id="commentQuote" formControlName="quote" rows="3" placeholder="Share your feedback or collaboration note..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-sm">
-          <span>Post Comment</span>
-          <i class="fas fa-comment-dots" aria-hidden="true"></i>
-        </button>
-        <p class="form-feedback ok" *ngIf="commentFeedback">{{ commentFeedback }}</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- 7. LET'S TALK & PROJECT BUDGET CONTACT SECTION -->
-<section id="contact" class="page-section">
-  <div class="container">
-    <div class="section-header-split" [appReveal]="0">
-      <div class="header-left">
-        <div class="section-kicker">06 &bull; Let's Talk</div>
-        <h2 class="section-title">Start a project or <span>engineering role.</span></h2>
-      </div>
-      <p class="header-right">
-        Select your project scope, estimated budget range, and preferred communication channel to reach Muhammad Kawish directly.
-      </p>
-    </div>
-
-    <div class="contact-grid" [appReveal]="70">
-      <div class="contact-info-col">
-        <div class="arch-card contact-summary-card">
-          <h3>Direct Channels</h3>
-          <p>Available for Senior Full Stack .NET Developer roles, SaaS/ERP builds, and cloud architecture consulting.</p>
-
-          <div class="contact-cards">
-            <div class="contact-item">
-              <div class="c-icon"><i class="far fa-envelope" aria-hidden="true"></i></div>
-              <div class="c-text">
-                <small>Email</small>
-                <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-              </div>
-              <button type="button" class="icon-copy" (click)="copyValue(profile.email, 'Email copied')">Copy</button>
-            </div>
-
-            <div class="contact-item">
-              <div class="c-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
-              <div class="c-text">
-                <small>Phone / WhatsApp</small>
-                <a [href]="'tel:' + profile.phone">{{ profile.phone }}</a>
-              </div>
-              <button type="button" class="icon-copy" (click)="copyValue(profile.phone, 'Phone number copied')">Copy</button>
-            </div>
-
-            <div class="contact-item">
-              <div class="c-icon"><i class="fab fa-linkedin-in" aria-hidden="true"></i></div>
-              <div class="c-text">
-                <small>LinkedIn</small>
-                <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer">{{ profile.linkedinDisplay }} &#8599;</a>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="c-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
-              <div class="c-text">
-                <small>Location</small>
-                <span>{{ profile.location }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <form class="arch-card contact-form" [formGroup]="contactForm" (ngSubmit)="submitInquiry(false)" novalidate>
+      <form class="contact-right-form" [formGroup]="contactForm" (ngSubmit)="submitInquiry(false)" novalidate>
         <div class="selector-group">
-          <label>1. Project or Engagement Type</label>
+          <label>1. Project / Engagement Type</label>
           <div class="choice-pills">
             <button
               type="button"
@@ -593,18 +465,15 @@
         </div>
 
         <div class="form-row">
-          <label for="senderMessage">Project Scope or Role Details</label>
-          <textarea id="senderMessage" formControlName="message" rows="3" placeholder="Tell me about your product, timeline, or engineering requirements..."></textarea>
+          <label for="senderMessage">Project Details</label>
+          <textarea id="senderMessage" formControlName="message" rows="3" placeholder="Tell me about your timeline, goals, or role..."></textarea>
         </div>
 
-        <div class="form-submit-row">
-          <button type="submit" class="btn btn-primary btn-lg">
-            <span>Send via Email</span>
-            <i class="far fa-paper-plane" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="btn btn-accent btn-lg" (click)="submitInquiry(true)">
+        <div class="contact-actions">
+          <button type="submit" class="btn btn-accent btn-lg">Contact via Email</button>
+          <button type="button" class="btn btn-dark btn-lg" (click)="submitInquiry(true)">
             <i class="fab fa-whatsapp" aria-hidden="true"></i>
-            <span>Send on WhatsApp</span>
+            <span>WhatsApp Brief</span>
           </button>
         </div>
 

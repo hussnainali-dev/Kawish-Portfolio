@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 import {
   AD_MARQUEE_ITEMS,
   ALL_PROJECTS,
@@ -29,6 +30,12 @@ import {
 })
 export class PortfolioService {
   private endorsements: EndorsementItem[] = [...ENDORSEMENTS_DATA];
+  private selectedTechIdSubject = new BehaviorSubject<string | null>(null);
+  readonly selectedTechId$ = this.selectedTechIdSubject.asObservable();
+
+  selectTechSkill(id: string): void {
+    this.selectedTechIdSubject.next(id);
+  }
 
   getProfile(): ProfileSummary {
     return PROFILE_DATA;
